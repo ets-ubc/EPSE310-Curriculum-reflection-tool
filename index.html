@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPSE 310 Lesson Reflection</title>
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#1a1a1a; --muted:#5b5b5b; --line:#000;
+    --idea:#FEECBC; --idea-on:#FFD66B; --gold:#B8860B; --gold-soft:#E7C35A;
+    --dark:#333333; --slate:#778E96; --paper:#fff; --bg:#f4f3ef;
+    --focus:#1f5fbf;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;line-height:1.4}
+  .sheet{max-width:960px;margin:24px auto 48px;background:var(--paper);padding:36px 44px 40px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 30px rgba(0,0,0,.06)}
+  @media (max-width:640px){.sheet{margin:0;padding:22px 16px 32px;box-shadow:none}}
+
+  header.doc{border-bottom:1.5px solid var(--line);padding-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+  header.doc h1{font-family:"Times New Roman",Times,serif;font-size:20px;margin:0;font-weight:bold}
+  header.doc .sub{font-size:13px;color:var(--muted)}
+
+  .meta{display:grid;grid-template-columns:2fr 2fr 1.3fr;gap:12px;margin:20px 0 6px}
+  @media (max-width:640px){.meta{grid-template-columns:1fr}}
+  .meta label{display:block;font-size:12px;font-weight:bold;color:var(--muted);margin-bottom:4px}
+  .meta input{color:var(--ink);width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid #bbb;border-radius:3px;background:#fff}
+  input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+  .guide{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px;padding:10px 14px;background:#f7f5ee;border-left:4px solid var(--gold)}
+  .guide p{margin:0;font-size:14px}
+  .pill{font-size:13px;font-weight:bold;background:var(--dark);color:#fff;border-radius:999px;padding:4px 12px;white-space:nowrap}
+
+  h2.big{text-align:center;font-size:18px;margin:26px 0 12px;letter-spacing:.02em}
+  .ideas{display:grid;grid-template-columns:1fr 1fr 1fr 1.45fr;gap:22px;align-items:stretch}
+  @media (max-width:780px){.ideas{grid-template-columns:1fr 1fr;gap:12px}}
+  @media (max-width:440px){.ideas{grid-template-columns:1fr}}
+  .idea{position:relative;font:inherit;font-size:13.5px;text-align:center;color:var(--ink);background:var(--idea);border:1px solid #000;border-right-width:2px;border-bottom-width:2px;padding:10px 12px;cursor:pointer;transition:background .12s,box-shadow .12s,transform .12s;min-height:70px;display:flex;align-items:center;justify-content:center}
+  .idea:hover{box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .idea[aria-pressed="true"]{background:var(--idea-on);border:3px solid var(--ink);padding:8px 10px;font-weight:bold;box-shadow:0 3px 10px rgba(184,134,11,.35)}
+
+  .tick{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:none;align-items:center;justify-content:center}
+  .tick svg{width:13px;height:13px}
+  [aria-pressed="true"] > .tick{display:flex}
+
+  h2.ls{font-family:"Times New Roman",Times,serif;text-align:center;font-size:18px;margin:30px 0 10px}
+  .standards{display:grid;grid-template-columns:62% 38%;border:1px solid #000}
+  @media (max-width:700px){.standards{grid-template-columns:1fr}}
+  .col{border-right:1px solid #000;display:flex;flex-direction:column}
+  .col:last-child{border-right:0}
+  @media (max-width:700px){.col{border-right:0}.col+.col{border-top:1px solid #000}}
+  .colhead{font-family:Cambria,Georgia,serif;font-weight:bold;color:#fff;font-size:14px;padding:4px 8px;display:flex;justify-content:space-between;gap:8px}
+  .colhead .ct{font-family:Arial,sans-serif;font-weight:normal;font-size:12px;opacity:.9}
+  .comp .colhead{background:var(--dark)} .cont .colhead{background:var(--slate)}
+  .lead{font-style:italic;font-size:12px;padding:8px 8px 2px}
+  ul.items{list-style:none;margin:0;padding:4px 8px 10px}
+  ul.items li{margin:2px 0}
+  .item{width:100%;font:inherit;text-align:left;background:transparent;border:1px solid transparent;border-left:4px solid transparent;color:var(--ink);padding:7px 10px 7px 8px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;border-radius:2px;transition:background .12s}
+  .comp .item{font-size:14.5px} .cont .item{font-size:13px}
+  .item:hover{background:#f6f3e8}
+  .item .mark{flex:none;width:16px;height:16px;margin-top:2px;border:1.5px solid #777;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#fff}
+  .item .mark svg{width:11px;height:11px;display:none}
+  .item[aria-pressed="true"]{background:var(--idea);border-color:var(--gold-soft);border-left-color:var(--gold);font-weight:bold}
+  .item[aria-pressed="true"] .mark{background:var(--ink);border-color:var(--ink)}
+  .item[aria-pressed="true"] .mark svg{display:block}
+
+  .refl{margin-top:30px}
+  .refl h2{font-size:16px;margin:0 0 4px}
+  .refl p.hint{margin:0 0 8px;font-size:13px;color:var(--muted)}
+  .refl textarea{color:var(--ink);background:#fff;width:100%;min-height:150px;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #bbb;border-radius:3px;resize:vertical}
+  .cc{font-size:12px;color:var(--muted);text-align:right;margin-top:2px}
+
+  .actions{margin-top:26px;padding-top:18px;border-top:1.5px solid #000;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .privacy{font-size:12.5px;color:var(--muted);max-width:520px;display:flex;gap:8px;align-items:flex-start}
+  .privacy svg{flex:none;width:16px;height:16px;margin-top:1px}
+  .btn{font:inherit;font-weight:bold;font-size:15px;border-radius:3px;padding:10px 18px;cursor:pointer;border:1.5px solid var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.primary:hover{background:#000}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.ghost:hover{background:#f2f2f2}
+  .btn[disabled]{opacity:.5;cursor:default}
+
+  /* export dialog */
+  .scrim{position:fixed;inset:0;background:rgba(20,20,20,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .scrim.open{display:flex}
+  .dialog{color:var(--ink);background:#fff;max-width:480px;width:100%;padding:24px 24px 20px;border-top:6px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .dialog h3{margin:0 0 4px;font-size:18px}
+  .dialog p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .fmts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .fmt{font:inherit;color:var(--ink);text-align:left;border:1.5px solid #bbb;background:#fff;border-radius:3px;padding:10px 12px;cursor:pointer}
+  .fmt b{display:block;font-size:15px}
+  .fmt b{color:var(--ink)} .fmt span{font-size:12px;color:var(--muted)}
+  .fmt[aria-checked="true"]{border:2.5px solid var(--ink);background:var(--idea);padding:9px 11px}
+  .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  .status{font-size:13px;margin:10px 0 0;min-height:1.2em}
+  .status.err{color:#a11}
+  .status.ok{color:#1d6b2f}
+  .warn{font-size:13px;background:#fff6e0;border:1px solid var(--gold-soft);padding:8px 10px;margin-bottom:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="doc">
+    <h1>Area of Learning: EPSE 310</h1>
+    <span class="sub">Lesson curriculum reflection</span>
+  </header>
+
+  <section class="meta" aria-label="About this reflection">
+    <div><label for="name">Your name <span style="font-weight:normal">(optional)</span></label><input id="name" autocomplete="off" placeholder="First and last name"></div>
+    <div><label for="lesson">Lesson</label><input id="lesson" autocomplete="off" placeholder="e.g. Week 4: Designing rubrics"></div>
+    <div><label for="date">Date</label><input id="date" type="date"></div>
+  </section>
+
+  <div class="guide">
+    <p>Select every big idea, competency and content item that today’s lesson covered.</p>
+  </div>
+
+  <h2 class="big">BIG IDEAS</h2>
+  <div class="ideas" id="ideas"></div>
+
+  <h2 class="ls">Learning Standards</h2>
+  <div class="standards">
+    <div class="col comp">
+      <div class="colhead"><span>Curricular Competencies</span><span class="ct" id="ct-competencies"></span></div>
+      <div class="lead">I can…</div>
+      <ul class="items" id="list-competencies"></ul>
+    </div>
+    <div class="col cont">
+      <div class="colhead"><span>Content</span><span class="ct" id="ct-content"></span></div>
+      <div class="lead">I know…</div>
+      <ul class="items" id="list-content"></ul>
+    </div>
+  </div>
+
+  <section class="refl">
+    <h2><label for="reflection">Reflection</label></h2>
+    <p class="hint">In a few sentences: what did you learn today, and how does it connect to the items you selected?</p>
+    <textarea id="reflection" placeholder="Write your reflection here…"></textarea>
+    <div class="cc" id="cc">0 words</div>
+  </section>
+
+  <div class="actions">
+    <div class="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>Nothing you enter here is saved or sent anywhere. It lives only in this open page until you export it, and closing or reloading the page erases it.</span>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="reset" type="button">Start over</button>
+      <button class="btn primary" id="export" type="button">Export…</button>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="dialog" id="dialog">
+    <div id="pane-export">
+      <h3 id="dlg-title">Export your reflection</h3>
+      <p>Download a PDF of your reflection, or copy it as text to paste into your own document. Nothing is uploaded.</p>
+      <div class="warn" id="warn" hidden></div>
+      <div class="row">
+        <button class="btn ghost" id="cancel" type="button">Close</button>
+        <button class="btn ghost" id="copy" type="button">Copy as text</button>
+        <button class="btn primary" id="save" type="button">Download PDF</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <div id="pane-reset" hidden>
+      <h3>Start over?</h3>
+      <p>This clears your name, selections and reflection from the page. If you haven’t exported yet, they can’t be recovered.</p>
+      <div class="row">
+        <button class="btn ghost" id="reset-no" type="button">Keep working</button>
+        <button class="btn primary" id="reset-yes" type="button">Clear everything</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Curriculum data (from the EPSE 310 alignment document) ---------- */
+const COURSE = {
+  code: "EPSE 310",
+  bigIdeas: [
+    "Ongoing assessment is integral to teaching and learning (not an endpoint).",
+    "Quality assessment helps learners learn, and teachers teach.",
+    "Quality assessment motivates future learning.",
+    "Assessment is not solely the teachers’ purview; it should be an inclusive process that includes self- and peer-assessment."
+  ],
+  competencies: [
+    "Analyze how personal learning experiences, knowledge and values influence assessment practices.",
+    "Demonstrate a working knowledge of the purposes, principles, and practices of high-quality classroom assessment.",
+    "Identify methods for adapting or including assessment practices that address the needs of the diverse learners in your classroom.",
+    "Create high-quality communications to help students and parents understand their current learning and what they should work towards for future learning.",
+    "Develop a collaborative professional development approach (including self and peer feedback) to improve shared understandings that value diverse perspectives and build on the contributions of others.",
+    "Demonstrate professionalism."
+  ],
+  content: [
+    "Current trends in assessment and how this applies to teaching in British Columbia.",
+    "How assessment, teaching, learning, and curriculum are linked (and how to link them).",
+    "The different purposes of assessment and how to use the assessment cycle (e.g., assessment as, of, and for learning).",
+    "Key principles of high-quality assessments (i.e., validity, reliability, fairness).",
+    "Approaches for creating a variety of formative and summative classroom assessments.",
+    "How to design clear assessment tools including instructions, rubrics, and checklists."
+  ]
+};
+
+const SECTIONS = [
+  { key: "bigIdeas", title: "Big Ideas" },
+  { key: "competencies", title: "Curricular Competencies", lead: "I can…" },
+  { key: "content", title: "Content", lead: "I know…" }
+];
+
+/* state: { name, lesson, date, reflection, selected: {bigIdeas:Set, competencies:Set, content:Set} } */
+
+function countOf(state, key) { return state.selected[key].size; }
+function totalSelected(state) { return SECTIONS.reduce((n, s) => n + countOf(state, s.key), 0); }
+function totalItems() { return SECTIONS.reduce((n, s) => n + COURSE[s.key].length, 0); }
+
+function metaLines(state) {
+  return [
+    ["Student", state.name.trim() || "—"],
+    ["Lesson", state.lesson.trim() || "—"],
+    ["Date", state.date || "—"],
+    ["Covered this lesson", totalSelected(state) + " of " + totalItems() + " curriculum items"]
+  ];
+}
+
+function docTitle() { return COURSE.code + " — Lesson Curriculum Reflection"; }
+
+/* ---------- Plain text ---------- */
+function buildTxt(state) {
+  const out = [];
+  const t = docTitle();
+  out.push(t, "=".repeat(t.length), "");
+  metaLines(state).forEach(([k, v]) => out.push(k + ": " + v));
+  out.push("", "[x] = covered in this lesson   [ ] = not covered", "");
+  SECTIONS.forEach(s => {
+    const h = s.title.toUpperCase() + " (" + countOf(state, s.key) + "/" + COURSE[s.key].length + ")";
+    out.push(h, "-".repeat(h.length));
+    if (s.lead) out.push(s.lead);
+    COURSE[s.key].forEach((txt, i) => out.push((state.selected[s.key].has(i) ? "[x] " : "[ ] ") + txt));
+    out.push("");
+  });
+  out.push("REFLECTION", "----------", state.reflection.trim() || "(No reflection written.)", "");
+  return out.join("\r\n");
+}
+
+function infoLine(state) {
+  const parts = [];
+  parts.push(["Student: ", state.name.trim() || "—"]);
+  parts.push(["Lesson: ", state.lesson.trim() || "—"]);
+  parts.push(["Date: ", state.date || "—"]);
+  parts.push(["Items covered: ", totalSelected(state) + " of " + totalItems()]);
+  return parts;
+}
+
+/* ---------- .pdf (hand-built, Helvetica, WinAnsi) ---------- */
+const HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HELVB = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const WIN_EXTRA = { 0x20AC:128,0x201A:130,0x0192:131,0x201E:132,0x2026:133,0x2020:134,0x2021:135,0x02C6:136,0x2030:137,0x0160:138,0x2039:139,0x0152:140,0x017D:142,0x2018:145,0x2019:146,0x201C:147,0x201D:148,0x2022:149,0x2013:150,0x2014:151,0x02DC:152,0x2122:153,0x0161:154,0x203A:155,0x0153:156,0x017E:158,0x0178:159 };
+function winCode(ch) {
+  const c = ch.codePointAt(0);
+  if (c >= 32 && c < 127) return c;
+  if (c >= 160 && c <= 255) return c;
+  if (WIN_EXTRA[c]) return WIN_EXTRA[c];
+  return 63; /* '?' */
+}
+function charW(code, bold) {
+  if (code >= 32 && code <= 126) return (bold ? HELVB : HELV)[code - 32];
+  if (code === 133) return 1000; if (code === 151) return 1000; if (code === 150) return 556;
+  if (code === 145 || code === 146) return bold ? 278 : 222; if (code === 147 || code === 148) return bold ? 500 : 333;
+  return 556;
+}
+function textW(s, size, bold) { let w = 0; for (const ch of s) w += charW(winCode(ch), bold); return w * size / 1000; }
+function wrap(s, size, bold, maxW) {
+  const lines = [];
+  s.split(/\r?\n/).forEach(par => {
+    const words = par.split(/ +/);
+    let line = "";
+    words.forEach(w => {
+      const test = line ? line + " " + w : w;
+      if (textW(test, size, bold) <= maxW || !line) {
+        if (!line && textW(w, size, bold) > maxW) {      /* very long word: hard-break */
+          let chunk = "";
+          for (const ch of w) { if (textW(chunk + ch, size, bold) > maxW) { lines.push(chunk); chunk = ""; } chunk += ch; }
+          line = chunk;
+        } else line = test;
+      } else { lines.push(line); line = w; }
+    });
+    lines.push(line);
+  });
+  return lines;
+}
+function pdfStr(s) { let h = ""; for (const ch of s) h += winCode(ch).toString(16).padStart(2, "0"); return "<" + h + ">"; }
+function rgb(hex) { return [0, 2, 4].map(i => (parseInt(hex.substr(i, 2), 16) / 255).toFixed(3)).join(" "); }
+
+function buildPdf(state) {
+  /* Landscape Letter, 43pt margins — mirrors the source document */
+  const W = 792, H = 612, M = 43, CW = W - 2 * M;
+  const pages = [];
+  let ops = null, y = 0;
+  function newPage() { ops = []; pages.push(ops); y = H - M; }
+  const BOTTOM = M;
+  function text(s, x, yy, size, bold, color) {
+    ops.push(rgb(color || "000000") + " rg BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + x.toFixed(2) + " " + yy.toFixed(2) + " Td " + pdfStr(s) + " Tj ET");
+  }
+  function serif(s, x, yy, size) { ops.push("0 0 0 rg BT /F3 " + size + " Tf " + x.toFixed(2) + " " + yy.toFixed(2) + " Td " + pdfStr(s) + " Tj ET"); }
+  function italic(s, x, yy, size) { ops.push("0 0 0 rg BT /F4 " + size + " Tf " + x.toFixed(2) + " " + yy.toFixed(2) + " Td " + pdfStr(s) + " Tj ET"); }
+  function rect(x, yy, w, h, fill, stroke, lw) {
+    const r = [x, yy, w, h].map(n => n.toFixed(2)).join(" ");
+    if (fill) ops.push(rgb(fill) + " rg " + r + " re f");
+    if (stroke) ops.push(rgb(stroke) + " RG " + (lw || 0.75) + " w " + r + " re S");
+  }
+  function line(x1, y1, x2, y2, color, lw) { ops.push(rgb(color) + " RG " + lw + " w " + x1.toFixed(2) + " " + y1.toFixed(2) + " m " + x2.toFixed(2) + " " + y2.toFixed(2) + " l S"); }
+  function tick(x, yy, s) { /* check mark, box of size s with lower-left at x,yy */
+    ops.push("0.1 0.1 0.1 RG " + (s / 6).toFixed(2) + " w 1 J 1 j " + (x + s * 0.1).toFixed(2) + " " + (yy + s * 0.5).toFixed(2) + " m " + (x + s * 0.4).toFixed(2) + " " + (yy + s * 0.18).toFixed(2) + " l " + (x + s * 0.95).toFixed(2) + " " + (yy + s * 0.9).toFixed(2) + " l S 0 J 0 j");
+  }
+  function serifW(s, size) { /* Times-Bold approx */ return textW(s, size, true) * 0.93; }
+
+  newPage();
+  /* Header */
+  serif("Area of Learning: " + COURSE.code, M + 2, y - 15, 14);
+  y -= 21;
+  line(M, y, W - M, y, "000000", 0.9);
+  y -= 13;
+  let x = M;
+  infoLine(state).forEach(([k, v]) => {
+    text(k, x, y, 8.5, true, "333333"); x += textW(k, 8.5, true);
+    const vv = v.length > 60 ? v.slice(0, 57) + "..." : v;
+    text(vv, x, y, 8.5, false, "333333"); x += textW(vv, 8.5, false) + 22;
+  });
+  y -= 24;
+  const bt = "BIG IDEAS";
+  text(bt, (W - textW(bt, 14, true)) / 2, y, 14, true);
+  y -= 12;
+
+  /* Big ideas boxes */
+  const scale = CW / 14120;
+  const widths = [2810, 2750, 2730, 4510].map(w => w * scale), gap = 440 * scale;
+  const bsize = 9.5, bls = 12.2;
+  const wrapped = COURSE.bigIdeas.map((t, i) => wrap(t, bsize, state.selected.bigIdeas.has(i), widths[i] - 14 - (state.selected.bigIdeas.has(i) ? 6 : 0)));
+  const boxH = Math.max(...wrapped.map(l => l.length)) * bls + 14;
+  x = M;
+  COURSE.bigIdeas.forEach((t, i) => {
+    const on = state.selected.bigIdeas.has(i), w = widths[i];
+    if (on) rect(x, y - boxH, w, boxH, "FFD66B", "000000", 2.4);
+    else { rect(x, y - boxH, w, boxH, "FEECBC", "000000", 0.6); line(x + w, y - boxH, x + w, y, "000000", 1.6); line(x, y - boxH, x + w, y - boxH, "000000", 1.6); }
+    const lines = wrapped[i];
+    const top = y - (boxH - lines.length * bls) / 2;
+    lines.forEach((l, k) => text(l, x + (w - textW(l, bsize, on)) / 2, top - (k + 1) * bls + 3, bsize, on));
+    if (on) { /* check badge */
+      ops.push("0.1 0.1 0.1 rg");
+      const cx = x + w - 1, cy = y + 1, r = 7.5, k = 0.5523 * r;
+      ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c f`);
+      ops.push("1 1 1 RG 1.6 w 1 J 1 j " + (cx - 3.6) + " " + (cy + 0.2) + " m " + (cx - 1) + " " + (cy - 2.6) + " l " + (cx + 3.8) + " " + (cy + 3) + " l S 0 J 0 j");
+    }
+    x += w + gap;
+  });
+  y -= boxH + 26;
+  const lt = "Learning Standards";
+  serif(lt, (W - serifW(lt, 14)) / 2, y, 14);
+  y -= 10;
+
+  /* Learning standards table */
+  const lw = Math.round(CW * 0.6436), rw = CW - lw;
+  function colLayout(key, size, width) {
+    const ls = size * 1.28;
+    return COURSE[key].map((t, i) => {
+      const on = state.selected[key].has(i);
+      const lines = wrap(t, size, on, width - 34);
+      return { on, lines, ls, size, h: lines.length * ls + (on ? 8 : 4) };
+    });
+  }
+  const L = colLayout("competencies", 10.5, lw), R = colLayout("content", 9.5, rw);
+  const colH = items => 22 + items.reduce((n, it) => n + it.h + 7, 0) + 6;
+  const headH = 17;
+  const tableH = headH + Math.max(colH(L), colH(R));
+  if (y - tableH < BOTTOM) newPage();
+  const top = y;
+  rect(M, top - headH, lw, headH, "333333");
+  rect(M + lw, top - headH, rw, headH, "778E96");
+  ops.push("1 1 1 rg BT /F3 10.5 Tf " + (M + 5) + " " + (top - 12.5).toFixed(2) + " Td " + pdfStr("Curricular Competencies") + " Tj ET");
+  ops.push("1 1 1 rg BT /F3 10.5 Tf " + (M + lw + 5) + " " + (top - 12.5).toFixed(2) + " Td " + pdfStr("Content") + " Tj ET");
+  rect(M, top - tableH, CW, tableH, null, "000000", 0.8);
+  line(M + lw, top, M + lw, top - tableH, "000000", 0.8);
+  function drawCol(items, x0, width, lead) {
+    let yy = top - headH - 13;
+    italic(lead, x0 + 5, yy, 8.5);
+    yy -= 9;
+    items.forEach(it => {
+      const pad = it.on ? 4 : 2;
+      if (it.on) { rect(x0 + 6, yy - it.h, width - 12, it.h, "FEECBC", "C9A227", 0.6); rect(x0 + 6, yy - it.h, 2.5, it.h, "C9A227"); }
+      const firstBase = yy - pad - it.ls + 3;
+      if (it.on) tick(x0 + 13, firstBase - 0.5, 8.5);
+      else text("•", x0 + 16, firstBase, it.size, false);
+      it.lines.forEach((l, k) => text(l, x0 + 28, firstBase - k * it.ls, it.size, it.on));
+      yy -= it.h + 7;
+    });
+  }
+  drawCol(L, M, lw, "I can…");
+  drawCol(R, M + lw, rw, "I know…");
+  y = top - tableH - 14;
+
+  /* Reflection — boxed like the table, continues across pages if long */
+  const rsize = 10.5, rls = 14.5;
+  const r = state.reflection.trim();
+  const rlines = r ? wrap(r, rsize, false, CW - 20) : ["(No reflection written.)"];
+  if (y - (headH + 6 + rls * Math.min(2, rlines.length)) < BOTTOM) newPage();
+  function reflHead() {
+    rect(M, y - headH, CW, headH, "333333");
+    ops.push("1 1 1 rg BT /F3 10.5 Tf " + (M + 5) + " " + (y - 12.5).toFixed(2) + " Td " + pdfStr("Reflection") + " Tj ET");
+    return y;
+  }
+  let segTop = reflHead();
+  y -= headH + 6;
+  rlines.forEach(l => {
+    if (y - rls < BOTTOM) {
+      rect(M, y - 6, CW, segTop - (y - 6), null, "000000", 0.8);
+      newPage(); segTop = y;
+      reflHead(); y -= headH + 6;
+    }
+    y -= rls;
+    text(l, M + 10, y + 3, rsize, false, r ? "000000" : "777777");
+  });
+  y -= 8;
+  rect(M, y, CW, segTop - y, null, "000000", 0.8);
+
+  /* footers */
+  pages.forEach((p, i) => {
+    const f = "Page " + (i + 1) + " of " + pages.length;
+    const d = state.date || "";
+    p.push(rgb("555555") + " rg BT /F4 8 Tf " + M + " 22 Td " + pdfStr(d) + " Tj ET");
+    p.push(rgb("555555") + " rg BT /F1 8 Tf " + (W - M - textW(f, 8, false)).toFixed(2) + " 22 Td " + pdfStr(f) + " Tj ET");
+  });
+
+  /* assemble */
+  const objs = [];
+  const add = s => { objs.push(s); return objs.length; };
+  const catalog = add(null), pagesId = add(null);
+  const font = n => add("<< /Type /Font /Subtype /Type1 /BaseFont /" + n + " /Encoding /WinAnsiEncoding >>");
+  const f1 = font("Helvetica"), f2 = font("Helvetica-Bold"), f3 = font("Times-Bold"), f4 = font("Helvetica-Oblique");
+  const kids = [];
+  pages.forEach(p => {
+    const content = p.join("\n");
+    const cid = add("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    kids.push(add("<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 " + f1 + " 0 R /F2 " + f2 + " 0 R /F3 " + f3 + " 0 R /F4 " + f4 + " 0 R >> >> /Contents " + cid + " 0 R >>"));
+  });
+  objs[catalog - 1] = "<< /Type /Catalog /Pages " + pagesId + " 0 R >>";
+  objs[pagesId - 1] = "<< /Type /Pages /Kids [" + kids.map(k => k + " 0 R").join(" ") + "] /Count " + kids.length + " >>";
+  let out = "%PDF-1.4\n%âãÏÓ\n";
+  const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
+  const xref = out.length;
+  out += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n" + offs.map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
+  out += "trailer\n<< /Size " + (objs.length + 1) + " /Root " + catalog + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+  const bytes = new Uint8Array(out.length);
+  for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xFF;
+  return bytes;
+}
+
+if (typeof module !== "undefined") module.exports = { COURSE, buildTxt, buildPdf };
+
+
+(function(){
+  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  const $ = id => document.getElementById(id);
+  const selected = { bigIdeas:new Set(), competencies:new Set(), content:new Set() };
+  const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+  $("date").value = today();
+
+  function toggle(btn, key, i){
+    const s = selected[key];
+    s.has(i) ? s.delete(i) : s.add(i);
+    btn.setAttribute("aria-pressed", s.has(i));
+    updateCounts();
+  }
+  COURSE.bigIdeas.forEach((t,i) => {
+    const b = document.createElement("button");
+    b.type="button"; b.className="idea"; b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="tick">'+CHECK+'</span>';
+    b.appendChild(document.createTextNode(t));
+    b.addEventListener("click", () => toggle(b,"bigIdeas",i));
+    $("ideas").appendChild(b);
+  });
+  ["competencies","content"].forEach(key => {
+    COURSE[key].forEach((t,i) => {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type="button"; b.className="item"; b.setAttribute("aria-pressed","false");
+      b.innerHTML = '<span class="mark">'+CHECK+'</span>';
+      const sp = document.createElement("span"); sp.textContent = t; b.appendChild(sp);
+      b.addEventListener("click", () => toggle(b,key,i));
+      li.appendChild(b); $("list-"+key).appendChild(li);
+    });
+  });
+  function updateCounts(){
+    const n = selected.bigIdeas.size + selected.competencies.size + selected.content.size;
+    $("ct-competencies").textContent = selected.competencies.size + "/" + COURSE.competencies.length;
+    $("ct-content").textContent = selected.content.size + "/" + COURSE.content.length;
+  }
+  updateCounts();
+  $("reflection").addEventListener("input", e => {
+    const w = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+    $("cc").textContent = w + (w===1?" word":" words");
+  });
+
+  /* ----- dialog ----- */
+  let lastFocus = null;
+  function openDlg(pane){
+    lastFocus = document.activeElement;
+    $("pane-export").hidden = pane!=="export"; $("pane-reset").hidden = pane!=="reset";
+    $("scrim").classList.add("open");
+    $("status").textContent=""; $("status").className="status";
+    if (pane==="export") {
+      const missing = [];
+      if (selected.bigIdeas.size+selected.competencies.size+selected.content.size===0) missing.push("any curriculum items");
+      if (!$("reflection").value.trim()) missing.push("a reflection");
+      $("warn").hidden = !missing.length;
+      $("warn").textContent = missing.length ? "Heads up: you haven’t added " + missing.join(", ").replace(/, ([^,]*)$/," or $1") + ". You can still export." : "";
+      $("save").focus();
+    } else $("reset-no").focus();
+  }
+  function closeDlg(){ $("scrim").classList.remove("open"); if (lastFocus) lastFocus.focus(); }
+  $("export").addEventListener("click", () => openDlg("export"));
+  $("reset").addEventListener("click", () => openDlg("reset"));
+  $("cancel").addEventListener("click", closeDlg);
+  $("reset-no").addEventListener("click", closeDlg);
+  $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) closeDlg(); });
+  document.addEventListener("keydown", e => { if (e.key==="Escape" && $("scrim").classList.contains("open")) closeDlg(); });
+  $("reset-yes").addEventListener("click", () => {
+    ["name","lesson","reflection"].forEach(id => $(id).value="");
+    $("date").value = today();
+    Object.values(selected).forEach(s => s.clear());
+    document.querySelectorAll("[aria-pressed]").forEach(b => b.setAttribute("aria-pressed","false"));
+    $("cc").textContent = "0 words";
+    updateCounts(); closeDlg(); window.scrollTo(0,0);
+  });
+
+  function snapshot(){
+    return { name:$("name").value, lesson:$("lesson").value, date:$("date").value,
+             reflection:$("reflection").value, selected };
+  }
+  function filename(ext){
+    const base = ("EPSE310 " + ($("date").value||today()) + " " + ($("name").value.trim()||"reflection"))
+      .replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g,"_").slice(0,120);
+    return base + "." + ext;
+  }
+  /* downloads go through the host's save prompt; if that isn't available, fall back to copying text */
+  let downloads = null;
+  const ready = (window.claude && claude.use) ? claude.use("downloads").then(d => { downloads = d; return d; }).catch(() => null) : Promise.resolve(null);
+
+  function say(msg, cls){ $("status").textContent = msg; $("status").className = "status " + (cls||""); }
+
+  $("save").addEventListener("click", async () => {
+    const d = downloads || await ready;
+    if (!d) { say("PDF download isn’t available here. Use “Copy as text” and paste it into a document instead.", "err"); return; }
+    $("save").disabled = true; say("Preparing your file…");
+    try {
+      const data = buildPdf(snapshot());
+      const res = await d.save({ filename: filename("pdf"), data });
+      say(res && res.status === "delivered" ? "Sent." : "Saved. Submit this file to your course. When you’re done, close this page and everything here is gone.", "ok");
+    } catch (e) {
+      const code = e && e.code;
+      if (code === "declined") say("Download cancelled.");
+      else if (code === "rate_limited") say("A save prompt is already open. Finish or close it, then try again.", "err");
+            else say("The download couldn’t be completed here. Use “Copy as text” instead.", "err");
+    } finally { $("save").disabled = false; }
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildTxt(snapshot())); say("Copied. Paste it into a document to submit.", "ok"); }
+    catch (e) { say("Copy was blocked by the browser.", "err"); }
+  });
+})();
+</script>
+</body>
+</html>
